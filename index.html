@@ -151,7 +151,85 @@
 		<div class="text-below-wrap">
 			<h1 style="font-size: 38px; line-height: 1.1; font-weight: 900;">WILLKOMMEN,</br> BIENVENUE... WELCOME!</h1> </br> 
 			
-			<h1 style="font-size: 17px; line-height: 1.4; font-weight: 400;">Projects // Experiments // Ideas // Objects</h1> 
+			<style>
+  .rotating-title{
+    font-size: 18px;
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    min-height: 1.1em;
+  }
+  .typed-caret{
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 4px;
+    background: currentColor;
+    vertical-align: -0.12em;
+    animation: caret-blink 1s steps(1) infinite;
+  }
+  @keyframes caret-blink{
+    50%{ opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .typed-caret{ display: none; }
+  }
+				
+				
+	 /* Cursor acid smiley */	  * {
+    cursor: url("images/icon/cursor_acidsmiley.svg") 16 16, auto !important;
+  }
+				
+</style>
+
+<h1 class="rotating-title" aria-label="Projects, Experiments, Ideas, Objects"><span id="rotating-words"><noscript>Projects // Experiments // Ideas // Objects</noscript></span><span class="typed-caret" aria-hidden="true"></span></h1>
+
+<script>
+(function () {
+  var el = document.getElementById('rotating-words');
+  if (!el) return;
+
+  var words = ['Projects', 'Experiments', 'Ideas', 'Objects'];
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = words.join(' // ');
+    return;
+  }
+
+  var wordIndex = 0;
+  var charIndex = 0;
+  var deleting = false;
+
+  function tick() {
+    var word = words[wordIndex];
+
+    if (!deleting) {
+      charIndex++;
+      el.textContent = word.slice(0, charIndex);
+      if (charIndex === word.length) {
+        deleting = true;
+        return setTimeout(tick, 1400);
+      }
+      return setTimeout(tick, 110);
+    }
+
+    charIndex--;
+    el.textContent = word.slice(0, charIndex);
+    if (charIndex === 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      return setTimeout(tick, 350);
+    }
+    return setTimeout(tick, 60);
+  }
+
+  tick();
+})();
+</script>
+	
+	<!-- ANTIGUO
+	<h1 style="font-size: 17px; line-height: 1.4; font-weight: 400;">Projects // Experiments // Ideas // Objects</h1>  --> 
 	
                   
                     
@@ -162,7 +240,7 @@
 	
 	 
 	
-		<!--Footer--> 
+		<!--Footer
 		
 		<footer> 
 			<div class="footer-margin"> 
